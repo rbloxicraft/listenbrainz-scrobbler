@@ -1,0 +1,6 @@
+# Ignore everything except the extension and docs
+*
+!.gitignore
+!listenbrainz-scrobbler.js
+!README.md
+!LICENSE
