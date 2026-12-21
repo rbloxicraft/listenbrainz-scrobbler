@@ -1,34 +1,33 @@
-# ListenBrainz Scrobbler pour Spicetify
+# ListenBrainz Scrobbler for Spicetify
 
-Scrobble ta lecture Spotify directement vers [ListenBrainz](https://listenbrainz.org) — aucun compte Premium requis.
+**English** · [Français](README.fr.md)
 
-## Fonctionnalités
-
-- Envoie `playing_now` au lancement d'un titre, puis un scrobble une fois le seuil atteint (50 % du titre, ou 30 s pour les titres courts, plafonné à 4 min)
-- Ignore les pubs, podcasts et episodes
-- File d'attente locale : les scrobbles envoyés en cas d'erreur réseau ou de serveur indisponible sont renvoyés plus tard (`import`)
-- Détecte la répétition d'un même titre
-- Menu dans la barre latérale Spicetify pour configurer le token, activer/désactiver et tester la connexion
+Keep a [ListenBrainz](https://listenbrainz.org/) history of the songs you play in Spotify for desktop. Works with a free Spotify account.
 
 ## Installation
 
-1. Copie `listenbrainz-scrobbler.js` dans ton dossier d'extensions Spicetify :
-   - Windows : `%APPDATA%\spicetify\Extensions`
-   - Linux/macOS : `~/.config/spicetify/Extensions`
-2. Active l'extension :
+1. Set up [Spicetify](https://spicetify.app/) for the Spotify desktop app.
+2. Save the raw [listenbrainz-scrobbler.js](listenbrainz-scrobbler.js) file in your Spicetify `Extensions` folder.
+3. Run these commands in a terminal.
 
-   ```bash
-   spicetify config extensions listenbrainz-scrobbler.js
-   spicetify apply
-   ```
+```sh
+spicetify config extensions listenbrainz-scrobbler.js
+spicetify apply
+```
 
-## Configuration
+| OS | Extensions |
+| --- | --- |
+| Windows | `%APPDATA%\spicetify\Extensions` |
+| Linux / macOS | `~/.config/spicetify/Extensions` |
 
-1. Crée un token utilisateur sur [listenbrainz.org/settings](https://listenbrainz.org/settings) (section *Music Player Token*).
-2. Dans Spotify, ouvre le menu **ListenBrainz Scrobbler** (barre latérale), colle le token puis clique sur **Enregistrer & Tester**.
+## Record your first listen
 
-Le token est stocké dans le `localStorage` de Spotify et n'est jamais envoyé ailleurs que vers `api.listenbrainz.org`.
+1. Copy your **Music Player Token** from [ListenBrainz settings](https://listenbrainz.org/settings/).
+2. Open **ListenBrainz Scrobbler** in the Spotify menu. Paste the token and select **Enregistrer & Tester** (Save & Test).
+3. Play a three-minute song. It should appear as *playing now* immediately and enter your history after 90 seconds of playback.
 
-## Développement
+## What counts as a listen?
 
-Pour pointer vers une autre instance, définis `lb_scrobbler_base_url` dans le `localStorage`, ou modifie `DEFAULT_BASE_URL` en haut du fichier.
+Tracks under 30 seconds, ads and podcasts are skipped. Longer tracks count halfway through or after four minutes, whichever comes first. If the duration is unknown, the extension waits 30 seconds. It detects repeats and queues failed submissions locally for retry.
+
+Spotify stores the token in `localStorage`. The default destination is `api.listenbrainz.org`. Only change `lb_scrobbler_base_url` to a server you trust with your token.
